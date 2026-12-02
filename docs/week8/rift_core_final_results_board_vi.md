@@ -1,6 +1,6 @@
 # RIFT-Core Final Results Board
 
-Ngay cap nhat: 2026-09-26
+Ngay cap nhat: 2026-09-28
 
 > Canh bao fidelity (2026-09-26): cac ket qua `fedavg_lora` va `ffa_lora`
 > tu batch extended cu la legacy implementation, KHONG duoc dung de khang
@@ -108,6 +108,37 @@ duoc tinh lai tu CSV. Report chi tiet:
 Day la so sanh protocol-matched cross-batch. Ba paper operator duoc thich nghi
 vao immediate async va heterogeneous prefix ranks; khong goi day la full
 synchronous paper reproduction.
+
+## Causal v2 Server-LoRA Supplement
+
+Nguon artifact:
+`rift_causal_v2_774439581e05_results/rift_causal_v2_774439581e05`.
+
+Trang thai hien tai: `8/8` job trong artifact da hoan thanh, gom bon task cua
+`server_lora`; cohort muc tieu sau cung la sau run moi task, hien moi co hai
+run moi task. Vi causal v2 dung `96` measured returns, evaluation windows va
+server-side fitting budget khac cohort Week 8 chinh, cac hang nay la supplement
+va khong duoc dua vao xep hang truc tiep voi bang confirmation v3.
+
+Tat ca gia tri duoi day la mean +/- sample SD tren cac run hien co.
+
+| Metric | SST-2 | QNLI | MNLI-m | MNLI-mm |
+|---|---:|---:|---:|---:|
+| Accuracy (%) | 90.576 +/- 1.036 | 84.180 +/- 0.552 | 80.957 +/- 0.138 | 82.910 +/- 0.138 |
+| Class NLL | 0.248207 +/- 0.003212 | 0.366078 +/- 0.008018 | 0.486029 +/- 0.000055 | 0.456211 +/- 0.008199 |
+| Harmful update rate (%) | 0.521 +/- 0.737 | 0.521 +/- 0.737 | 3.125 +/- 4.419 | 3.125 +/- 4.419 |
+| Late harmful update rate (%) | 0.000 +/- 0.000 | 2.500 +/- 3.536 | 2.500 +/- 3.536 | 2.500 +/- 3.536 |
+
+Chi phi trung binh moi job cua control nay gom `6912` server-fit examples va
+`6912` server-fit backward calls. Acceptance rate lan luot la
+`13.542%`, `6.250%`, `14.063%`, va `14.063%` tren SST-2, QNLI, MNLI-m, va
+MNLI-mm. Artifact co du 104 event/job, 1024 baseline-eval rows va 1024
+final-eval rows. Source snapshot da doi chieu dung SHA256 trong `release.json`.
+
+Chua co `rift_core` cung manifest trong artifact nay, nen paired comparison
+voi `server_lora` van co `n=0`. Khong dung supplement nay de ket luan
+RIFT-Core thang/thua Server-LoRA cho den khi co cac run paired cung
+task/seed/config va cohort muc tieu duoc hoan thanh.
 
 ## Accuracy
 
@@ -391,6 +422,86 @@ Dung muc claim:
 - Gia tri nghien cuu chinh: no cho thay multi-head/frozen-basis async update co
   the rat hop voi binary SST-2, nhung can stability gate/aggregation moi neu
   muon dung cho entailment 3 lop nhu MNLI.
+
+## Causal v2 Server-LoRA Supplement (Interim)
+
+Nguon artifact:
+
+`rift_causal_v2_774439581e05_results/rift_causal_v2_774439581e05`
+
+Day la supplement attribution rieng, khong tron vao mean/std cua cohort Week 8
+chinh. Artifact hien co `n=2` run moi task; cac gia tri duoi day la tam thoi va
+phai tinh lai tren toan bo cohort da dang ky truoc khi dung nhu final result.
+Causal v2 dung 96 measured returns va data-window policy moi, nen khong so sanh
+paired truc tiep voi cac hang Week 8 32-return phia tren.
+
+Source snapshot giai nen co SHA256
+`c7afdeee7678af51dbe6fc418e905f9bcc578b4cf41a2857f8848767b6323ea4`, khop
+voi `release.json`. Cac result ghi `git_worktree_dirty=true` vi notebook ap
+dung embedded reviewed snapshot len base commit
+`bbe40e0b4f91dd2be30e3a7dc273f1e1efb8ea18`; exact runtime source van duoc
+giu trong `source_snapshot.zlib`.
+
+### Server-LoRA Accuracy
+
+Don vi: mean +/- sample SD percentage point. Cao hon la tot hon.
+
+| Method | SST-2 | QNLI | MNLI-m | MNLI-mm |
+|---|---:|---:|---:|---:|
+| server_lora | 90.576 +/- 1.036 | 84.180 +/- 0.552 | 80.957 +/- 0.138 | 82.910 +/- 0.138 |
+
+### Server-LoRA Class NLL
+
+Don vi: mean +/- sample SD. Thap hon la tot hon.
+
+| Method | SST-2 | QNLI | MNLI-m | MNLI-mm |
+|---|---:|---:|---:|---:|
+| server_lora | 0.248207 +/- 0.003212 | 0.366078 +/- 0.008018 | 0.486029 +/- 0.000055 | 0.456211 +/- 0.008199 |
+
+### Server-LoRA Harmful Update Rate
+
+Don vi: mean +/- sample SD percentage point. Thap hon la tot hon.
+
+| Method | SST-2 | QNLI | MNLI-m | MNLI-mm |
+|---|---:|---:|---:|---:|
+| server_lora | 0.521 +/- 0.737 | 0.521 +/- 0.737 | 3.125 +/- 4.419 | 3.125 +/- 4.419 |
+
+### Server-LoRA Late Harmful Update Rate
+
+Don vi: mean +/- sample SD percentage point. Moi run co 20 late events.
+
+| Method | SST-2 | QNLI | MNLI-m | MNLI-mm |
+|---|---:|---:|---:|---:|
+| server_lora | 0.000 +/- 0.000 | 2.500 +/- 3.536 | 2.500 +/- 3.536 | 2.500 +/- 3.536 |
+
+Nhan xet tam thoi:
+
+- `server_lora` la causal control manh ve accuracy, class NLL va harmful rate.
+- Acceptance rate mean chi nam trong khoang 6.25%-14.06%, trong khi moi run
+  dung 6912 server-fit examples va 6912 server-fit backward calls.
+- Artifact nay chua co `rift_core` tren cung manifest, nen paired comparison
+  hien co `n=0`; chua the ket luan RIFT-Core thang hay thua server-side LoRA.
+- Khi co cac run con lai, phai rebuild `report.json`/`report.md` va thay toan bo
+  hang interim, khong noi tiep mean/std bang cach tinh trung binh cac report.
+
+## Qwen 2.5 3B FedLoRA/RIFT Confirmation
+
+Cohort 3B da du `4 task x 8 method x 3 seed = 96` run tren cung giao thuc
+`noniid_high_staleness`. Bang Accuracy, NLL, harmful/late harmful, chi phi va
+kiem tra tinh toan ven day du nam tai
+[Qwen 3B confirmation](week8_qwen3b_fedlora_rift_confirmation_results_vi.md).
+
+| Task | Accuracy tot nhat | Class NLL tot nhat | Harmful tot nhat | Late harmful tot nhat |
+|---|---|---|---|---|
+| SST-2 | Raw/FLoRA: 92.35% | RIFT-Diag: 0.197832 | RIFT-Core/RIFT-Diag: 15.63% | RIFT-Core/RIFT-Diag: 28.57% |
+| QNLI | FedAvg-LoRA: 82.39% | RIFT-Core: 0.524436 | RIFT-Diag: 0.00% | RIFT-Core/RIFT-Diag: 0.00% |
+| MNLI-m | RIFT: 84.18% | RIFT-Core: 0.634564 | RIFT-Core/RIFT-Diag: 6.25% | RIFT-Core: 14.29% |
+| MNLI-mm | RIFT: 82.81% | RIFT-Core: 0.627124 | RIFT-Core/RIFT-Diag: 6.25% | RIFT-Core: 14.29% |
+
+Verdict: RIFT family co bang chung 3B tot ve class NLL va harmful async update;
+Accuracy chi thang tren hai MNLI, khong thang tren SST-2 va QNLI. Chenh lech
+Accuracy MNLI-mm giua RIFT va FLoRA chi `0.03 pp`, nen khong dung no lam claim
+vuot troi. Cohort moi co ba seed va chua du cho claim thong ke manh.
 
 ## Cach Them Ket Qua Sau Nay
 

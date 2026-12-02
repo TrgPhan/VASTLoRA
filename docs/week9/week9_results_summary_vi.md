@@ -1,6 +1,23 @@
 # Week 9: tong hop tien do va ket qua
 
-Cap nhat 2026-09-12. Protocol hien tai v4; empirical Qwen1.5B van pending.
+Cap nhat 2026-09-12. Protocol v4 co ket qua partial; development budget study v1 da san sang.
+
+## Cap nhat: budget/prompt development study
+
+- Output Kaggle notebook2a193dea41 co 22/84 job v4 hoan thanh; chua co RIFT,
+  RIFT-diag, RIFT-core hoac IID trong download nay. Xem
+  `week9_1_5b_rouge_review_vi.md` de doc ket qua va doi chung checkpoint sach.
+- Da them `--study budget` va `--study concise`, 4 methods x2 seed, 8 job/arm.
+  Moi job train lien tuc den512 measured returns, eval/save tai64/256/512.
+- Hai prompt dung cung population eligible. Data preflight that khop split hashes:
+  train2052 / validation434 / test467, du client512 + calibration24/48/48.
+- Them precision/recall, output length, client sample/token counters, learning
+  curves, partial milestone analysis, adapter re-evaluation va template cham correctness.
+- 108 tests lien quan pass; kiem tra eval giua chung khong doi training trajectory
+  cho ca4 methods tren tiny PEFT. Chua train Qwen dai cho study moi, chua push.
+- Checkpoint chi de evaluation; chua resume training giua mot async job.
+- Lenh chay, chunk T4x2 va gioi han confirmation:
+  `week9_budget_study_runbook_vi.md`. Notebook v4 cu van pin commit cu.
 
 ## Cap nhat v4: control tu Week 8 final board
 

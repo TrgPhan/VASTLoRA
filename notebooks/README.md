@@ -44,3 +44,44 @@ deterministically with `SHARD_COUNT` and `SHARD_INDEX`. Results, best-observed
 descriptive scores, provenance checks, and the analyzer verdict are packaged as
 a ZIP under `/kaggle/working`.
 
+`kaggle_qwen_3b_week8_fedlora_rift_confirmation.ipynb` is the focused 3B scale
+counterpart to the final Week 8 confirmation protocol. It preserves the four
+GLUE tasks, non-IID high-staleness regime, held-out slices, training budget,
+calibration, and metrics while changing only the backbone to pinned
+Qwen2.5-3B-Instruct. The settings cell exposes explicit `VARIANTS`, `SEEDS`,
+`NUM_SEEDS`, task selection, sharding, and T4x2 workers for raw, FedRot,
+FLoRA-LoRA, FedAvg-LoRA, FlexLoRA, RIFT, RIFT-Core, and RIFT-Diag. Completed
+jobs are validated and resumed individually.
+
+`kaggle_qwen_1_5b_rift_qnli_remaining_confirmation.ipynb` resumes the current
+Qwen2.5-1.5B confirmation cohort on Kaggle T4x2. It pins commit `5d34c84` and
+runs only the 16 missing QNLI cells: RIFT seeds 6103-6106 and all six seeds for
+RIFT-Diag and RIFT-Core. Its output ZIP preserves the confirmation directory
+layout for merging with the completed local SST-2 and QNLI baselines.
+
+`kaggle_qwen_1_5b_rift_mnli_m_confirmation.ipynb` and
+`kaggle_qwen_1_5b_rift_mnli_mm_confirmation.ipynb` run the complete 48-cell
+matched and mismatched MNLI confirmation tasks. Both use two one-GPU workers,
+resume exact completed results, support deterministic notebook sharding, and
+package task-scoped outputs for merging into the same confirmation cohort.
+
+`kaggle_qwen_1_5b_rift_causal_confirmation.ipynb` packages the v2 RIFT-Core
+causal study for Kaggle. It restores a pinned source snapshot, runs the real
+GLUE data preflight with normalized content-group leakage checks, supports
+smoke/development/confirmation modes, and launches at most one worker per GPU
+on T4x2. Full training is opt-in and confirmation requires an explicit audit
+note; the current preset uses confirmation with `SEEDS = [6102, 6101]`.
+The `SEEDS` setting can
+select a pre-registered pilot subset, while `None` keeps the full phase cohort;
+reduced seed runs must be reported as pilot/development evidence, not a final
+confirmation verdict. QNLI smoke is optional by default (`REQUIRE_SMOKE =
+False`); enable the guard only when a mandatory smoke artifact is desired.
+
+`kaggle_qwen_1_5b_week8_no_repair_server_lora.ipynb` runs the two missing
+causal controls under the original Week 8 confirmation-v3 protocol rather than
+the longer causal-v2 protocol. It preserves the four task slices, seeds
+6101-6106, 8+32 async returns, calibration budgets, ranks, staleness, model and
+dataset revisions. Only `rift_core.radius=0` for No-Repair and the declared
+three-step server A/B fitting operator for Server-LoRA differ. The complete
+T4x2 cohort contains 48 resumable jobs and emits per-run plus mean/SD tables.
+

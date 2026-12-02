@@ -1,0 +1,18 @@
+{
+  "name": "rift-week9-generation-7b-pilot-v1",
+  "methods": ["raw", "freshness", "alignfed_calibration", "spectral_surgery", "rift", "rift_diag", "rift_core"],
+  "seeds": [9101],
+  "regimes": ["noniid_high_staleness"],
+  "model_overrides": {
+    "name": "Qwen/Qwen2.5-7B-Instruct",
+    "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+    "load_in_4bit": true
+  },
+  "notes": [
+    "Development scale pilot only: one preselected seed per method, not confirmation or statistical GO.",
+    "Inherits v4 development data, prompt, 8 warmup + 64 measured returns, rank and calibration budgets.",
+    "All seven methods run sequentially on a single GPU; baseline model evaluation is included in every job.",
+    "AlignFed is the calibration gate and Spectral is per-return smooth_abs/L1, not full-paper reference frameworks.",
+    "Snapshot and environment may differ from historical Kaggle 1.5B; do not attribute cross-cohort differences solely to model size."
+  ]
+}

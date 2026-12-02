@@ -1,0 +1,34 @@
+{
+  "name": "rift-week9-generation-7b-seed9102-v1",
+  "methods": [
+    "raw",
+    "spectral_surgery",
+    "alignfed_calibration",
+    "rift",
+    "rift_diag",
+    "rift_core"
+  ],
+  "seeds": [9102],
+  "regimes": ["noniid_high_staleness"],
+  "model_overrides": {
+    "name": "Qwen/Qwen2.5-7B-Instruct",
+    "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+    "load_in_4bit": true,
+    "gradient_checkpointing": false
+  },
+  "experiment_overrides": {
+    "collected_returns": 512,
+    "generation_eval_returns": [64, 128, 256, 512]
+  },
+  "task_overrides": {
+    "eval_examples": 128,
+    "prompt_format": "chat_concise_v1",
+    "eligibility_prompt_formats": ["chat_v1", "chat_concise_v1"]
+  },
+  "notes": [
+    "Second development seed for the six-method Week 9 generation cohort.",
+    "Uses the exact Qwen 7B, data, prompt, asynchronous schedule and budget of the seed 9101 cohorts; only the declared random seed changes.",
+    "Runs after the seed 9101 convergence and RIFT diagnostic cohorts; output is isolated and is not a held-out confirmation or GO verdict.",
+    "The six methods are raw, spectral_surgery, alignfed_calibration, rift, rift_diag and rift_core."
+  ]
+}

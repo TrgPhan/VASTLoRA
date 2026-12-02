@@ -1,0 +1,15 @@
+{
+  "name": "rift-week9-budget-study-v1",
+  "seeds": [9101, 9102],
+  "methods": ["raw", "spectral_surgery", "alignfed_calibration", "rift_core"],
+  "regimes": ["noniid_high_staleness"],
+  "milestones": [64, 256, 512],
+  "eval_examples": 128,
+  "prompt_formats": {"budget": "chat_v1", "concise": "chat_concise_v1"},
+  "notes": [
+    "Development only; one continuous training trajectory per method/seed/prompt.",
+    "Both prompt arms use the intersection of length-eligible examples.",
+    "Adapters saved at milestones are evaluation checkpoints, not exact training-resume state.",
+    "No automatic confirmation promotion after seeing held-out results."
+  ]
+}

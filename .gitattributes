@@ -1,0 +1,2 @@
+# Remote GPU launchers run under Bash, including when prepared on Windows.
+*.sh text eol=lf

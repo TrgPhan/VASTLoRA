@@ -1,0 +1,21 @@
+{
+  "name": "ravan-async-stability-v2",
+  "development_seeds": [4101, 4102, 4103],
+  "development_eval_examples": 512,
+  "development_eval_offset": 1024,
+  "profiles": {
+    "legacy": {},
+    "lr_only": {"learning_rate": 0.00005},
+    "conservative": {"learning_rate": 0.00005, "accumulation": 4},
+    "delta": {"learning_rate": 0.00005, "accumulation": 4, "aggregation": "freshness_delta"},
+    "equal_speed": {"learning_rate": 0.00005, "accumulation": 4, "environment": "equal_speed"},
+    "iid": {"learning_rate": 0.00005, "accumulation": 4, "environment": "iid"}
+  },
+  "notes": [
+    "Profiles are untested development candidates, not proven improvements.",
+    "Compare conservative to lr_only for accumulation; delta/equal_speed/iid to conservative for one-factor ablations.",
+    "Accumulation changes total client examples processed; report both return and example budgets.",
+    "No seed filtering, automatic hyperparameter selection or heldout-based checkpoint selection.",
+    "Historical confirmation seeds and evaluation rows remain in the source Week8 matrix."
+  ]
+}

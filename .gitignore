@@ -9,3 +9,38 @@ outputs/*
 outputs.zip
 kaggle.json
 kaggle_download/
+.downloads/
+.tools/
+
+# Local manuscripts, reference theses and compiled documents.
+/Format_KLTN/
+/Khóa luận tham khảo*/
+/paper/
+/docs/thesis/
+/docs/paper_draft_v1.md
+/docs/springer_outline.md
+/writing_fixes.md
+/main_latest_*.pdf
+
+# Downloaded experiment artifacts; source configs and tests remain tracked.
+/kaggle_outputs/
+/rift_causal_v2_*_results/
+/week8_qwen15b_no_repair_server_lora_confirmation_v1/
+/week8_qwen3b_fedlora_rift_confirmation/
+/resultweek9.json
+*.log
+*.aux
+*.synctex.gz
+.ipynb_checkpoints/
+/tmp_*
+
+# Local credentials and model/cache artifacts.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.safetensors
+*.pt
+*.pth
+*.egg-info/

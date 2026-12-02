@@ -2,7 +2,7 @@
 name = "riftlora"
 version = "0.1.0"
 description = "Reproducible RIFT-LoRA diagnostic and asynchronous FL research pipeline."
-readme = "VAST_LoRA_Research_Guide_12_Weeks.md"
+readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
     "datasets>=2.18",
